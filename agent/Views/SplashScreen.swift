@@ -1,3 +1,11 @@
+//
+//  SplashScreen.swift
+//  agent
+//
+//  Created by Rafał Pawelec on 12/12/2024.
+//
+
+
 import SwiftUI
 
 struct SplashScreen: View {
@@ -21,17 +29,6 @@ struct SplashScreen: View {
                             opacity = 1.0
                         }
                     }
-
-                Text("My AI App")
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-                    .foregroundColor(.blue)
-                    .padding(.top, 20)
-
-                Text("Powered by AI")
-                    .font(.headline)
-                    .foregroundColor(.gray)
-                    .padding(.top, 5)
             }
             .onAppear {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {

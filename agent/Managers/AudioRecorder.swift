@@ -45,6 +45,7 @@ class AudioRecorder: ObservableObject {
         request.httpMethod = "POST"
         let boundary = UUID().uuidString
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        request.setValue("454c341e-b59d-4681-ab2d-697b3a40e4e5", forHTTPHeaderField: "X-API-KEY")
 
         var body = Data()
 
@@ -59,6 +60,8 @@ class AudioRecorder: ObservableObject {
         body.append("--\(boundary)\r\n".data(using: .utf8)!)
         body.append("Content-Disposition: form-data; name=\"file\"; filename=\"audio.m4a\"\r\n".data(using: .utf8)!)
         body.append("Content-Type: audio/m4a\r\n\r\n".data(using: .utf8)!)
+
+
         do {
             body.append(try Data(contentsOf: fileURL))
         } catch {

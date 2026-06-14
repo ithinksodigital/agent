@@ -11,7 +11,7 @@ import SwiftUI
 struct agentApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashScreen() // Początkowy widok aplikacji
         }
     }
 }
